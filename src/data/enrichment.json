@@ -1,0 +1,132 @@
+{
+  "2128183560922444243": {
+    "id": "uefi-bare-metal-qwen36",
+    "shortTitle": "528KB UEFI GPU LLM",
+    "layer": "L1",
+    "goal": "cost",
+    "readiness": "Frontier R&D",
+    "solves": "Eliminates OS + CUDA overhead with a 528 KB assembly UEFI boot engine (+44–46% faster than llama.cpp CUDA).",
+    "synergyNote": "Exposes how much latency sits in OS/CUDA stacks; pairs with AI-generated hardware kernels for dedicated inference appliances.",
+    "relatedIds": ["x86-hex-inference-engines", "together-260-distillation"]
+  },
+  "2126340380950229228": {
+    "id": "nvidia-auto-ontology",
+    "shortTitle": "NVIDIA Auto Ontology",
+    "layer": "L2",
+    "goal": "accuracy",
+    "readiness": "Adopt Now",
+    "solves": "Auto-builds an MCP semantic knowledge graph over messy enterprise databases so text-to-SQL computes accurate business metrics.",
+    "synergyNote": "Sits directly below L3 coding & BI agents (like Uber Skills / Antigravity) to ground SQL queries in human-reviewed definitions.",
+    "relatedIds": ["uber-1m-agent-skills", "kosha-s3-search", "antigravity-agent-teams"]
+  },
+  "2125859848965534161": {
+    "id": "memo-memory-model",
+    "shortTitle": "MeMo Memory Model",
+    "layer": "L2",
+    "goal": "accuracy",
+    "readiness": "Frontier R&D",
+    "solves": "Replaces noisy vector RAG with a dedicated small Memory model interrogated by a frozen frontier LLM (53.6% vs 23.2% NarrativeQA).",
+    "synergyNote": "Combines L1 cheap small-model training/distillation with L2 clean document extraction to upgrade multi-doc reasoning.",
+    "relatedIds": ["together-260-distillation", "ocr-decision-0-8b"]
+  },
+  "2127426480481435816": {
+    "id": "ocr-decision-0-8b",
+    "shortTitle": "ocr-decision-0.8b",
+    "layer": "L2",
+    "goal": "cost",
+    "readiness": "Adopt Now",
+    "solves": "22 ms zero-token PDF gatekeeper that skips redundant GPU OCR and catches garbled text layers, hallucinations, and repetition loops.",
+    "synergyNote": "Acts as the upstream ingestion quality gate before documents enter L2 search indexes (Kosha) or memory models (MeMo).",
+    "relatedIds": ["kosha-s3-search", "memo-memory-model"]
+  },
+  "2125742318859006290": {
+    "id": "kosha-s3-search",
+    "shortTitle": "Kosha S3 Search",
+    "layer": "L2",
+    "goal": "cost",
+    "readiness": "Adopt Now",
+    "solves": "Apache-2.0 Rust hybrid search (BM25 + vector + RRF) on S3 with disposable NVMe nodes—replacing costly stateful Elasticsearch clusters in your VPC.",
+    "synergyNote": "Pairs with ocr-decision-0.8b for clean ingestion and feeds low-cost hybrid retrieval directly to L3 enterprise agents.",
+    "relatedIds": ["ocr-decision-0-8b", "nvidia-auto-ontology", "uber-1m-agent-skills"]
+  },
+  "2127852416372789539": {
+    "id": "jetbrains-air-pivot",
+    "shortTitle": "JetBrains → Air",
+    "layer": "L4",
+    "goal": "scale",
+    "readiness": "Adopt Now",
+    "solves": "Signals the industry shift from standalone IDEs toward agentic orchestration and enterprise governance (Air Teams & Air Governance).",
+    "synergyNote": "Validates why engineering leaders are investing heavily in L3 agent skill governance (Uber) and multi-agent team workflows (Antigravity).",
+    "relatedIds": ["uber-1m-agent-skills", "antigravity-agent-teams"]
+  },
+  "2126687424298549737": {
+    "id": "cloudflare-analytics-engine",
+    "shortTitle": "CF Analytics Engine",
+    "layer": "L1",
+    "goal": "scale",
+    "readiness": "Adopt Now",
+    "solves": "Replaces a full Kafka + ClickHouse telemetry pipeline with one zero-latency env.ANALYTICS.writeDataPoint() call.",
+    "synergyNote": "Provides a zero-ops observability floor for tracking L3 agent skill invocations and L4 token cost economics.",
+    "relatedIds": ["uber-1m-agent-skills", "openrouter-token-economics"]
+  },
+  "2125623560689369440": {
+    "id": "antigravity-agent-teams",
+    "shortTitle": "Antigravity Teams",
+    "layer": "L3",
+    "goal": "cost",
+    "readiness": "Adopt Now",
+    "solves": "Structured 7-rung agent playbook (Neon plans, faster models execute, read-only reviewers, /plan, /swarm, /automation) for high-leverage daily output.",
+    "synergyNote": "Applies L4 model-routing economics inside daily L3 engineering workflows while pairing with L2 semantic grounding.",
+    "relatedIds": ["openrouter-token-economics", "uber-1m-agent-skills", "nvidia-auto-ontology"]
+  },
+  "2126685067229769892": {
+    "id": "openrouter-token-economics",
+    "shortTitle": "OpenRouter -83% Cost",
+    "layer": "L4",
+    "goal": "cost",
+    "readiness": "Adopt Now",
+    "solves": "Empirical proof that 47% of LLM cost drops come from prompt caching and 30% from routing to open-weight models—not list-price cuts (<1%).",
+    "synergyNote": "Directly guides L1 model distillation choices (Together 27B) and L3 orchestrator-worker routing (Antigravity).",
+    "relatedIds": ["together-260-distillation", "antigravity-agent-teams", "cloudflare-analytics-engine"]
+  },
+  "2126025460416921661": {
+    "id": "together-260-distillation",
+    "shortTitle": "Together $260 Distill",
+    "layer": "L1",
+    "goal": "cost",
+    "readiness": "Frontier R&D",
+    "solves": "Teaches a compact 27B open-weight model a missing language to 93% of frontier teacher quality using ~3,800 examples for just $260.",
+    "synergyNote": "Enables the L4 open-weight routing savings playbook and demonstrates cheap specialization for L2 memory/domain models.",
+    "relatedIds": ["openrouter-token-economics", "memo-memory-model"]
+  },
+  "2126041962272690479": {
+    "id": "x86-hex-inference-engines",
+    "shortTitle": "AI Raw Hex Kernels",
+    "layer": "L1",
+    "goal": "accuracy",
+    "readiness": "Frontier R&D",
+    "solves": "Proves frontier models can autonomously hand-write raw x86-64/AVX2 machine code inference kernels (+81.4% faster than llama.cpp) for under $20.",
+    "synergyNote": "Pairs with bare-metal UEFI inference to point toward automated, hardware-specific performance engineering.",
+    "relatedIds": ["uefi-bare-metal-qwen36"]
+  },
+  "2125591320341229890": {
+    "id": "vox-gemini-neon-signal",
+    "shortTitle": "Gemini 4 Neon Signal",
+    "layer": "L4",
+    "goal": "accuracy",
+    "readiness": "Frontier R&D",
+    "solves": "Qualitative frontier builder signal highlighting Gemini 4 Neon's standout strategic reasoning and advisory quality.",
+    "synergyNote": "Complements L3 multi-model workflows where frontier reasoning models handle planning and review.",
+    "relatedIds": ["antigravity-agent-teams"]
+  },
+  "2125008806249930999": {
+    "id": "uber-1m-agent-skills",
+    "shortTitle": "Uber 1M Skills Eval",
+    "layer": "L3",
+    "goal": "scale",
+    "readiness": "Adopt Now",
+    "solves": "Enterprise blueprint for scaling 5,000+ SKILL.md agent skills (1M+ monthly runs) via 3-stage progressive loading, Git review, and 3 quality tiers.",
+    "synergyNote": "Turns L2 enterprise data/search tools (Auto Ontology, Kosha) into governed, auditable skills monitored via L1 telemetry.",
+    "relatedIds": ["nvidia-auto-ontology", "kosha-s3-search", "antigravity-agent-teams", "cloudflare-analytics-engine"]
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "generatedAt": "2026-12-03T01:14:26.717Z",
+  "docUrl": "https://docs.google.com/document/d/1QDBG1uqBnmGtLMFoCiUkCbfT-kaF53DgRYt0cnVUVU0/edit",
+  "totalCount": 13,
+  "dates": [
+    "2026-12-03",
+    "2026-11-29"
+  ],
+  "items": [
+    {
+      "id": "uefi-bare-metal-qwen36",
+      "statusId": "2128183560922444243",
+      "date": "2026-12-03",
+      "postDate": "2026-12-02",
+      "title": "Alexey Fateev — Booting Qwen3.6-35B Directly on RTX 3090 from a 528 KB Pure-Assembly UEFI File (No OS / No CUDA)",
+      "shortTitle": "528KB UEFI GPU LLM",
+      "author": "Alexey Fateev",
+      "handle": "@superalesha",
+      "layer": "L1",
+      "goal": "cost",
+      "readiness": "Frontier R&D",
+      "solves": "Eliminates OS + CUDA overhead with a 528 KB assembly UEFI boot engine (+44–46% faster than llama.cpp CUDA).",
+      "synergyNote": "Exposes how much latency sits in OS/CUDA stacks; pairs with AI-generated hardware kernels for dedicated inference appliances.",
+      "relatedIds": [
+        "x86-hex-inference-engines",
+        "together-260-distillation"
+      ],
+      "summary": "Runs Qwen3.6-35B-A3B (64K context) straight from a 528 KB pure x86-64 NASM + hand-assembled Ampere SM86 SASS UEFI boot file (BOOTX64.EFI) with zero Linux, zero CUDA, zero C/libc. It initializes NVIDIA's signed R610 GSP firmware over BAR0, maps GPU page tables, runs a Ring-0 TCP/IP + HTTP SSE OpenAI API & web chat over LAN, and hits 204–234 tok/s on an RTX 3090 (+44% to +46% faster than llama.cpp CUDA). MIT-licensed with porting guides for RTX 4090/5090, AMD RDNA3, and Intel Arc.",
+      "novelty": "Yes",
+      "noveltyDetail": "Yes (Extreme Bare-Metal GPU Inference Engineering). Eliminating the entire OS + CUDA driver stack and assembling verified SM86 SASS directly to beat llama.cpp by ~45% pushes open-source GPU inference systems into genuinely novel bare-metal territory.",
+      "businessValue": "Medium-High",
+      "businessValueDetail": "Medium–High (Appliance & Edge Inference Signal). While most enterprises won't deploy raw Ring-0 assembly in production for maintainability/security reasons, it proves how much overhead sits inside traditional OS+CUDA stacks — directly relevant to dedicated inference appliances, ultra-fast cold-start GPU pods, and vendor-independent GPU kernel compilers.",
+      "peopleBehindIt": "Alexey Fateev (@superalesha / alesha-pro), an independent low-level systems/AI engineer well known for pushing bare-metal LLM execution to extremes (llm.asm, machine-code-llm-battle, and bare-metal hypervisor/OS LLM demos).",
+      "links": [
+        {
+          "label": "Post by @superalesha",
+          "url": "https://x.com/superalesha/status/2128183560922444243",
+          "kind": "x"
+        },
+        {
+          "label": "GitHub: alesha-pro/llm",
+          "url": "https://github.com/alesha-pro/llm",
+          "kind": "github"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-auto-ontology",
+      "statusId": "2126340380950229228",
+      "date": "2026-12-03",
+      "postDate": "2026-11-27",
+      "title": "NVIDIA — Auto Ontology (Open-Source Semantic Knowledge Graph for Enterprise AI Agents)",
+      "shortTitle": "NVIDIA Auto Ontology",
+      "author": "NVIDIA",
+      "handle": "@techNmak",
+      "layer": "L2",
+      "goal": "accuracy",
+      "readiness": "Adopt Now",
+      "solves": "Auto-builds an MCP semantic knowledge graph over messy enterprise databases so text-to-SQL computes accurate business metrics.",
+      "synergyNote": "Sits directly below L3 coding & BI agents (like Uber Skills / Antigravity) to ground SQL queries in human-reviewed definitions.",
+      "relatedIds": [
+        "uber-1m-agent-skills",
+        "kosha-s3-search",
+        "antigravity-agent-teams"
+      ],
+      "summary": "NVIDIA open-sourced Auto Ontology (Apache-2.0, 15,000+ GitHub stars, #1 on BEAVER and BIRD-Interact leaderboards). It automatically constructs a semantic knowledge graph from enterprise database metadata—mapping business concepts, valid join paths, reusable metric SQL, definitions, synonyms, and lineage—and exposes those human-reviewed definitions to any AI agent via MCP, CLI, and API (Discover → Ground → Validate → Expose → Learn).",
+      "novelty": "Yes",
+      "noveltyDetail": "Yes (Enterprise Semantic Grounding / Agent Knowledge Layer). Directly tackles one of the biggest failure modes of text-to-SQL and enterprise agents (valid SQL that computes the wrong business metric) by combining automated ontology discovery with MCP-native exposure.",
+      "businessValue": "Very High",
+      "businessValueDetail": "Very High (Immediate Enterprise Adoption Potential). Almost every mid-to-large company struggles with messy data warehouses when rolling out BI/analytics agents. An Apache-2.0, MCP-compatible semantic layer from NVIDIA lowers deployment risk, improves auditability, and avoids vendor lock-in.",
+      "peopleBehindIt": "Developed and maintained officially by NVIDIA's enterprise AI & data tools engineering teams as part of NVIDIA's Agent Knowledge Foundation (core repo maintainers include @DinaLaptii, @yuvalshkolar, @liavnave, @tomer-levin-nv, and teammates). Shared by AI tech creator Tech with Mak (@techNmak).",
+      "links": [
+        {
+          "label": "Post by @techNmak",
+          "url": "https://x.com/techNmak/status/2126340380950229228",
+          "kind": "x"
+        },
+        {
+          "label": "GitHub: NVIDIA/auto-ontology",
+          "url": "https://github.com/NVIDIA/auto-ontology",
+          "kind": "github"
+        }
+      ]
+    },
+    {
+      "id": "memo-memory-model",
+      "statusId": "2125859848965534161",
+      "date": "2026-12-03",
+      "postDate": "2026-11-26",
+      "title": "MeMo: Memory as a Model — Replacing RAG with a Dedicated Trained Memory Model",
+      "shortTitle": "MeMo Memory Model",
+      "author": "MeMo: Memory as a Model",
+      "handle": "@CrazyShyyt",
+      "layer": "L2",
+      "goal": "accuracy",
+      "readiness": "Frontier R&D",
+      "solves": "Replaces noisy vector RAG with a dedicated small Memory model interrogated by a frozen frontier LLM (53.6% vs 23.2% NarrativeQA).",
+      "synergyNote": "Combines L1 cheap small-model training/distillation with L2 clean document extraction to upgrade multi-doc reasoning.",
+      "relatedIds": [
+        "together-260-distillation",
+        "ocr-decision-0-8b"
+      ],
+      "summary": "Instead of chunking documents into a vector DB (RAG), MeMo encodes corpus knowledge into a small, dedicated Memory model while keeping the frontier LLM completely frozen (no weight/logit access required). At inference time, the frontier LLM interrogates the Memory model over ~3 turns to extract facts and synthesize answers. Reportedly scores 53.6% vs. RAG's 23.2% on NarrativeQA, stays resilient under 2x distractor noise (+0.55% vs. RAG's -6.2%), and upgrades cleanly when swapping the frozen base LLM (+26.7% jump moving from Qwen2.5-32B to Gemini 3.0 Flash with zero retraining).",
+      "novelty": "Yes",
+      "noveltyDetail": "Yes (Novel Parametric Memory Architecture). Decoupling knowledge storage into a plug-and-play small memory model queried via multi-turn dialogue by a frozen frontier model is a genuinely fresh research direction compared to standard vector RAG or full model fine-tuning.",
+      "businessValue": "High",
+      "businessValueDetail": "High (Medium-Term R&D / Static Knowledge Bases). Very compelling for dense, relatively stable corpora (legal cases, technical manuals, compliance archives, books) where cross-document synthesis matters and retrieval noise hurts RAG. Note the practical trade-off: unlike RAG, updating knowledge requires retraining/updating the Memory model, so it complements rather than immediately replaces real-time RAG.",
+      "peopleBehindIt": "Top-tier academic + lab collaboration across NUS, MIT CSAIL, Liquid AI, UTokyo, A*STAR, AI Singapore, and SMART — led by Ryan Wei Heng Quek, Sanghyuk Lee, Alfred Wei Lun Leong, Arun Verma, Alok Prakash, Nancy F. Chen, Bryan Kian Hsiang Low, Daniela Rus (MIT CSAIL Director & Liquid AI co-founder), and Armando Solar-Lezama (MIT CSAIL).",
+      "links": [
+        {
+          "label": "Post by @CrazyShyyt",
+          "url": "https://x.com/CrazyShyyt/status/2125859848965534161",
+          "kind": "x"
+        }
+      ]
+    },
+    {
+      "id": "ocr-decision-0-8b",
+      "statusId": "2127426480481435816",
+      "date": "2026-12-03",
+      "postDate": "2026-11-30",
+      "title": "Daniel van Strien — ocr-decision-0.8b (22 ms Zero-Token Routing & QC Model for Document/OCR Pipelines)",
+      "shortTitle": "ocr-decision-0.8b",
+      "author": "Daniel van Strien",
+      "handle": "@vanstriendaniel",
+      "layer": "L2",
+      "goal": "cost",
+      "readiness": "Adopt Now",
+      "solves": "22 ms zero-token PDF gatekeeper that skips redundant GPU OCR and catches garbled text layers, hallucinations, and repetition loops.",
+      "synergyNote": "Acts as the upstream ingestion quality gate before documents enter L2 search indexes (Kosha) or memory models (MeMo).",
+      "relatedIds": [
+        "kosha-s3-search",
+        "memo-memory-model"
+      ],
+      "summary": "Apache-2.0 0.8B vision-language decision model fine-tuned from OneJev1.6-0.8B on Hugging Face Jobs for ~$20. Runs a single forward pass (~22 ms/page, zero generated tokens) to output calibrated probabilities for pre-OCR routing (blank pages, tables, equations, figures, handwriting, orientation, script) and post-OCR / PDF QC (garbled text layers, omissions, hallucinations, repetition loops).",
+      "novelty": "Partially",
+      "noveltyDetail": "Partially (Clever Applied Small-Model Pattern). Uses zero-token single-forward-pass classification over a compact VLM backbone rather than generative OCR—an underappreciated, super-efficient pattern for document triage and hallucination detection.",
+      "businessValue": "Very High",
+      "businessValueDetail": "Very High (Immediate Cost & Quality Win for Document AI). Any company running PDF ingestion, RAG pipelines, or VLM OCR at scale wastes massive GPU spend OCR-ing pages that already have clean text layers—or silently ingests garbled/looped OCR outputs. Dropping a 22 ms Apache-2.0 gatekeeper in front/behind OCR immediately cuts GPU costs and catches silent data corruption.",
+      "peopleBehindIt": "Daniel van Strien (@vanstriendaniel), Machine Learning Librarian at Hugging Face (formerly Digital Curator at the British Library), widely respected for practical open datasets, document AI, and archival ML tooling.",
+      "links": [
+        {
+          "label": "Post by @vanstriendaniel",
+          "url": "https://x.com/vanstriendaniel/status/2127426480481435816",
+          "kind": "x"
+        },
+        {
+          "label": "Hugging Face: davanstrien/ocr-decision-0.8b",
+          "url": "https://huggingface.co/davanstrien/ocr-decision-0.8b",
+          "kind": "huggingface"
+        }
+      ]
+    },
+    {
+      "id": "kosha-s3-search",
+      "statusId": "2125742318859006290",
+      "date": "2026-12-03",
+      "postDate": "2026-11-26",
+      "title": "Ravi Tandon / DecoverAI — Kosha (Open-Source Rust Search Engine Built on S3)",
+      "shortTitle": "Kosha S3 Search",
+      "author": "Ravi Tandon / DecoverAI",
+      "handle": "@ravi_tandon",
+      "layer": "L2",
+      "goal": "cost",
+      "readiness": "Adopt Now",
+      "solves": "Apache-2.0 Rust hybrid search (BM25 + vector + RRF) on S3 with disposable NVMe nodes—replacing costly stateful Elasticsearch clusters in your VPC.",
+      "synergyNote": "Pairs with ocr-decision-0.8b for clean ingestion and feeds low-cost hybrid retrieval directly to L3 enterprise agents.",
+      "relatedIds": [
+        "ocr-decision-0-8b",
+        "nvidia-auto-ontology",
+        "uber-1m-agent-skills"
+      ],
+      "summary": "Kosha is an Apache-2.0 open-source, storage-disaggregated hybrid search engine written in Rust—positioned as a self-hostable alternative to turbopuffer. Amazon S3 is the source of truth, local NVMe acts as a transparent cache, compute nodes are disposable, and it exposes an Elasticsearch-shaped API supporting BM25 (block-max WAND), kNN/ANN vector search, and RRF hybrid fusion (~0.5 ms warm BM25 on 1M docs, ~4x index shrinkage with i8 quantization).",
+      "novelty": "Partially",
+      "noveltyDetail": "Partially (Modern AI-Era Search Infrastructure). Disaggregated object-storage search (popularized by turbopuffer and Quickwit) isn't brand-new conceptually, but a clean Apache-2.0 Rust hybrid BM25+vector engine that runs inside your own VPC fills a big open-source gap.",
+      "businessValue": "High",
+      "businessValueDetail": "High (Lower Search Infra Cost & VPC Data Sovereignty). Huge appeal for AI startups, legal/enterprise SaaS, and RAG workloads tired of paying high costs and operational overhead to run stateful Elasticsearch/OpenSearch clusters—especially teams with strict VPC/compliance needs that can't use hosted SaaS vector databases.",
+      "peopleBehindIt": "Built and open-sourced by DecoverAI, a legal intelligence and eDiscovery AI company co-founded by CEO Ravi Tandon (@ravi_tandon).",
+      "links": [
+        {
+          "label": "Post by @ravi_tandon",
+          "url": "https://x.com/ravi_tandon/status/2125742318859006290",
+          "kind": "x"
+        },
+        {
+          "label": "GitHub: decover-tech/kosha",
+          "url": "https://github.com/decover-tech/kosha",
+          "kind": "github"
+        }
+      ]
+    },
+    {
+      "id": "jetbrains-air-pivot",
+      "statusId": "2127852416372789539",
+      "date": "2026-12-03",
+      "postDate": "2026-12-01",
+      "title": "JetBrains at 26 — Restructuring Around AI & JetBrains Air (\"End of an Era\")",
+      "shortTitle": "JetBrains → Air",
+      "author": "JetBrains at 26",
+      "handle": "@ligolnik",
+      "layer": "L4",
+      "goal": "scale",
+      "readiness": "Adopt Now",
+      "solves": "Signals the industry shift from standalone IDEs toward agentic orchestration and enterprise governance (Air Teams & Air Governance).",
+      "synergyNote": "Validates why engineering leaders are investing heavily in L3 agent skill governance (Uber) and multi-agent team workflows (Antigravity).",
+      "relatedIds": [
+        "uber-1m-agent-skills",
+        "antigravity-agent-teams"
+      ],
+      "summary": "On JetBrains' 26th anniversary (Dec 1, 2026), CEO Kirill Skrygan announced a voluntary departure program to move toward a smaller, more focused organization as AI reshapes developer toolchains. JetBrains reaffirmed commitment to its core IDEs and Kotlin while pivoting its strategic future toward JetBrains Air—an open platform for agentic software development (Air Teams and Air Governance).",
+      "novelty": "No",
+      "noveltyDetail": "No (Industry & Competitive Shift). Rather than a technical breakthrough, this is a major market inflection point showing how even the most dominant traditional IDE maker is restructuring headcount and product strategy around autonomous coding agents.",
+      "businessValue": "High",
+      "businessValueDetail": "High (Strategic Market Signal). Signals that standalone traditional IDEs are facing structural disruption from agent-first workflows (Antigravity, Claude Code, Codex, Cursor). For enterprise buyers and dev-tool builders, the battleground has clearly shifted to multi-agent orchestration, team governance, and policy/spend controls.",
+      "peopleBehindIt": "Published by Kirill Skrygan (CEO of JetBrains, the 26-year-old developer tools giant originally founded in Prague by Sergey Dmitriev, Valentin Kipyatkov, and Eugene Belyaev, creators of IntelliJ IDEA and Kotlin). Shared on X by @ligolnik.",
+      "links": [
+        {
+          "label": "Post by @ligolnik",
+          "url": "https://x.com/ligolnik/status/2127852416372789539",
+          "kind": "x"
+        },
+        {
+          "label": "JetBrains Blog: JetBrains at 26: Our Priorities",
+          "url": "https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/",
+          "kind": "blog"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-analytics-engine",
+      "statusId": "2126687424298549737",
+      "date": "2026-12-03",
+      "postDate": "2026-11-28",
+      "title": "Cloudflare Workers Analytics Engine — Single-Call Telemetry Without Kafka + ClickHouse",
+      "shortTitle": "CF Analytics Engine",
+      "author": "Cloudflare Workers Analytics Engine",
+      "handle": "@thehungrybird_",
+      "layer": "L1",
+      "goal": "scale",
+      "readiness": "Adopt Now",
+      "solves": "Replaces a full Kafka + ClickHouse telemetry pipeline with one zero-latency env.ANALYTICS.writeDataPoint() call.",
+      "synergyNote": "Provides a zero-ops observability floor for tracking L3 agent skill invocations and L4 token cost economics.",
+      "relatedIds": [
+        "uber-1m-agent-skills",
+        "openrouter-token-economics"
+      ],
+      "summary": "Praises Cloudflare Workers Analytics Engine for replacing an entire Kafka + ClickHouse ingestion pipeline with a single zero-hot-path-latency call (env.ANALYTICS.writeDataPoint()), calling it one of the cleanest primitives in modern cloud infrastructure.",
+      "novelty": "No",
+      "noveltyDetail": "No (Cloud Infrastructure Primitive). This is serverless edge observability/analytics infrastructure rather than AI technology, though it's very useful for logging AI agent telemetry, token usage, and latency metrics at scale.",
+      "businessValue": "Medium-High",
+      "businessValueDetail": "Medium–High (Engineering Velocity & Lower Ops Overhead). For lean startups and AI app teams deploying on Cloudflare Workers, avoiding self-managed Kafka + ClickHouse saves weeks of DevOps work and significant monthly infra spend for high-cardinality usage/billing analytics.",
+      "peopleBehindIt": "Cloudflare's developer platform engineering team, incubated under Dane Knecht (@dok2001, CTO at Cloudflare) and @CloudflareDev. Highlighted by developer aryan (@thehungrybird_).",
+      "links": [
+        {
+          "label": "Post by @thehungrybird_",
+          "url": "https://x.com/thehungrybird_/status/2126687424298549737",
+          "kind": "x"
+        }
+      ]
+    },
+    {
+      "id": "antigravity-agent-teams",
+      "statusId": "2125623560689369440",
+      "date": "2026-12-03",
+      "postDate": "2026-11-25",
+      "title": "codila (@0xCodila) — Master Guide to Google Antigravity + Gemini 4 Neon & Multi-Model Agent Teams",
+      "shortTitle": "Antigravity Teams",
+      "author": "codila (@0xCodila)",
+      "handle": "@0xCodila",
+      "layer": "L3",
+      "goal": "cost",
+      "readiness": "Adopt Now",
+      "solves": "Structured 7-rung agent playbook (Neon plans, faster models execute, read-only reviewers, /plan, /swarm, /automation) for high-leverage daily output.",
+      "synergyNote": "Applies L4 model-routing economics inside daily L3 engineering workflows while pairing with L2 semantic grounding.",
+      "relatedIds": [
+        "openrouter-token-economics",
+        "uber-1m-agent-skills",
+        "nvidia-auto-ontology"
+      ],
+      "summary": "Comprehensive practical course on using Google Antigravity with Gemini 4 Neon (plus Hydrogen/Carbon) and multi-model agent teams: recommended settings (Auto permissions, Prevent sleep, Remote control), the 7-rung agent ladder (sub-agents, orchestrator, /swarm, /learn, /grill-me, /plan, /goal, /automation), custom read-only reviewer sub-agents, combining Gemini + Claude Opus 5.5 + OpenAI Codex CLI, caveats, and a 10-prompt pack.",
+      "novelty": "No",
+      "noveltyDetail": "No (Workflow Playbook & Guide). Synthesizes existing Antigravity / Gemini 4 Neon features and multi-model orchestration practices into a structured practitioner guide rather than introducing new underlying tech.",
+      "businessValue": "High",
+      "businessValueDetail": "High (Direct Personal & Team Productivity). Directly actionable if you use Antigravity daily—especially patterns like read-only reviewer sub-agents, /grill-me + /plan before execution, orchestrator-worker model splitting (Neon plans, faster models execute), and scheduled automations.",
+      "peopleBehindIt": "codila (@0xCodila / Yaroslav Paraian), an independent AI workflow educator and creator publishing guides and prompt systems on X and Substack (substack.com/@0xcodila), synthesizing tools built by Google DeepMind (Antigravity / Gemini 4 Neon), Anthropic, and OpenAI.",
+      "links": [
+        {
+          "label": "X Article by @0xCodila",
+          "url": "https://x.com/0xCodila/status/2125623560689369440",
+          "kind": "x"
+        }
+      ]
+    },
+    {
+      "id": "openrouter-token-economics",
+      "statusId": "2126685067229769892",
+      "date": "2026-11-29",
+      "postDate": "2026-11-28",
+      "title": "OpenRouter — Why Effective Price Per Token Fell 83% This Year",
+      "shortTitle": "OpenRouter -83% Cost",
+      "author": "OpenRouter",
+      "handle": "@OpenRouter",
+      "layer": "L4",
+      "goal": "cost",
+      "readiness": "Adopt Now",
+      "solves": "Empirical proof that 47% of LLM cost drops come from prompt caching and 30% from routing to open-weight models—not list-price cuts (<1%).",
+      "synergyNote": "Directly guides L1 model distillation choices (Together 27B) and L3 orchestrator-worker routing (Antigravity).",
+      "relatedIds": [
+        "together-260-distillation",
+        "antigravity-agent-teams",
+        "cloudflare-analytics-engine"
+      ],
+      "summary": "OpenRouter reports that blended effective price per million paid tokens dropped 83% (from $0.84 on Jan 5 to $0.15 on Nov 16). The breakdown: 47% from better prompt caching (driven by agentic traffic and improved cache tech), 30% from shifting workloads to cheaper open-weight models, and <1% from list price cuts.",
+      "novelty": "No",
+      "noveltyDetail": "No (Market & Systems Insight). Rather than announcing a new model or algorithm, this is high-signal empirical telemetry across live production LLM traffic showing how prompt caching and open-weight routing dominate real-world inference economics.",
+      "businessValue": "High",
+      "businessValueDetail": "High (Immediate Cost Optimization Playbook). Teams building AI products or agents shouldn't wait for provider list-price drops. The biggest margin gains come from (a) structuring agent loops to maximize prompt-cache hit rates and (b) routing non-frontier tasks to open-weight models.",
+      "peopleBehindIt": "OpenRouter, founded in 2023 by Alex Atallah (Co-Founder & CEO; previously Co-Founder & CTO of OpenSea, Stanford alumnus), Louis Vichy (Co-Founder), and Chris Clark (Co-Founder). OpenRouter grew into a leading unified LLM router/marketplace serving millions of developers and agreed to be acquired by Stripe.",
+      "links": [
+        {
+          "label": "Post by @OpenRouter",
+          "url": "https://x.com/OpenRouter/status/2126685067229769892",
+          "kind": "x"
+        }
+      ]
+    },
+    {
+      "id": "together-260-distillation",
+      "statusId": "2126025460416921661",
+      "date": "2026-11-29",
+      "postDate": "2026-11-26",
+      "title": "Together AI — Distilling Kimi-K3.1-Pro into Qwen3.8-27B for a Low-Resource Language (Lao)",
+      "shortTitle": "Together $260 Distill",
+      "author": "Together AI",
+      "handle": "@togethercompute",
+      "layer": "L1",
+      "goal": "cost",
+      "readiness": "Frontier R&D",
+      "solves": "Teaches a compact 27B open-weight model a missing language to 93% of frontier teacher quality using ~3,800 examples for just $260.",
+      "synergyNote": "Enables the L4 open-weight routing savings playbook and demonstrates cheap specialization for L2 memory/domain models.",
+      "relatedIds": [
+        "openrouter-token-economics",
+        "memo-memory-model"
+      ],
+      "summary": "Qwen3.8-27B failed to write Lao (defaulting to Thai, scoring 5.5 chrF++ on FLORES-200 vs. 47.5 for Kimi-K3.1-Pro). By distilling ~3,800 Kimi-K3.1-Pro translations into Qwen3.8-27B via Together Post-Training for $260 total, the 27B student hit 44.3 chrF++ (93% of teacher quality) while retaining Thai performance.",
+      "novelty": "Partially",
+      "noveltyDetail": "Partially (Applied Post-Training / On-Policy Distillation). Model distillation itself is established, but demonstrating that ~$260 and <4,000 examples can teach a compact 27B open-weight model a missing language to 93% of frontier teacher quality — without catastrophic forgetting — highlights how mature and accessible post-training pipelines have become.",
+      "businessValue": "High",
+      "businessValueDetail": "High (Cheap Domain & Language Specialization). Enterprises serving regional markets, specialized compliance domains, or low-resource languages can distill frontier model capabilities into fast, cheap 27B models for a few hundred dollars — dramatically cutting serving latency and inference costs while keeping data/weights under their control.",
+      "peopleBehindIt": "Together AI, founded in 2022 by Vipul Ved Prakash (CEO; former Apple executive, founder of Topsy & Cloudmark), Percy Liang (Stanford CS professor & CRFM director), Chris Ré (Stanford CS professor & MacArthur Fellow), and Ce Zhang (former ETH Zurich professor), with Tri Dao (creator of FlashAttention) as Chief Scientist.",
+      "links": [
+        {
+          "label": "X Article by @togethercompute",
+          "url": "https://x.com/togethercompute/status/2126025460416921661",
+          "kind": "x"
+        },
+        {
+          "label": "Post-Training Cookbook",
+          "url": "https://github.com/togethercomputer/post-training-cookbook/tree/main/post_training_cookbook/distillation",
+          "kind": "github"
+        }
+      ]
+    },
+    {
+      "id": "x86-hex-inference-engines",
+      "statusId": "2126041962272690479",
+      "date": "2026-11-29",
+      "postDate": "2026-11-26",
+      "title": "Alexey Fateev — Frontier Models Hand-Writing Raw x86-64 Machine Code Inference Engines Faster Than llama.cpp",
+      "shortTitle": "AI Raw Hex Kernels",
+      "author": "Alexey Fateev",
+      "handle": "@superalesha",
+      "layer": "L1",
+      "goal": "accuracy",
+      "readiness": "Frontier R&D",
+      "solves": "Proves frontier models can autonomously hand-write raw x86-64/AVX2 machine code inference kernels (+81.4% faster than llama.cpp) for under $20.",
+      "synergyNote": "Pairs with bare-metal UEFI inference to point toward automated, hardware-specific performance engineering.",
+      "relatedIds": [
+        "uefi-bare-metal-qwen36"
+      ],
+      "summary": "In isolated sandboxes with no compilers or assemblers (only raw hex piped into xxd -r -p), both Claude Opus 5.5 (7,331-byte ELF64, 125.13 tok/s, $21.40) and Gemini 4 Neon (10,752-byte binary, 188.93 tok/s — +81.4% faster than llama.cpp, $16.72) hand-wrote Qwen3-0.6B inference engines in raw x86-64/AVX2 machine code, including custom Q15 dot kernels and L3 cache pinning.",
+      "novelty": "Yes",
+      "noveltyDetail": "Yes (Milestone in Autonomous Low-Level Systems & Kernel Optimization). While not a new architecture paper, this demonstrates a genuine capability leap: frontier coding agents can autonomously perform hardware-specific microarchitectural optimization (AVX2/VEX encoding, cache pinning, NUMA/CCX routing) directly at the binary level and outperform hand-tuned C++ baselines.",
+      "businessValue": "Very High",
+      "businessValueDetail": "Very High (Automated Performance Engineering & Hardware Kernels). If models can beat hand-optimized C++ kernels for under $20 in compute, the same approach applies directly to custom GPU/CPU inference kernels, database execution engines, embedded/edge runtimes, and legacy hardware optimization — turning scarce systems-engineering bottlenecks into automated search loops.",
+      "peopleBehindIt": "Alexey Fateev (@superalesha / alesha-pro), an independent low-level AI/systems engineer known for extreme bare-metal LLM projects including llm.asm (pure x86-64 assembly inference, a bare-metal LLM OS, and an AMD hypervisor using an SLM to live-patch Linux kernel panics). The competing models were built by Google DeepMind (Gemini 4 Neon / Antigravity) and Anthropic (Claude Opus 5.5 / Claude Code).",
+      "links": [
+        {
+          "label": "Post by @superalesha",
+          "url": "https://x.com/superalesha/status/2126041962272690479",
+          "kind": "x"
+        },
+        {
+          "label": "GitHub: alesha-pro/machine-code-llm-battle",
+          "url": "https://github.com/alesha-pro/machine-code-llm-battle",
+          "kind": "github"
+        }
+      ]
+    },
+    {
+      "id": "vox-gemini-neon-signal",
+      "statusId": "2125591320341229890",
+      "date": "2026-11-29",
+      "postDate": "2026-11-25",
+      "title": "Vox (@Voxyz_ai) — Reaction to Advice from Gemini 4 Neon",
+      "shortTitle": "Gemini 4 Neon Signal",
+      "author": "Vox (@Voxyz_ai)",
+      "handle": "@Voxyz_ai",
+      "layer": "L4",
+      "goal": "accuracy",
+      "readiness": "Frontier R&D",
+      "solves": "Qualitative frontier builder signal highlighting Gemini 4 Neon's standout strategic reasoning and advisory quality.",
+      "synergyNote": "Complements L3 multi-model workflows where frontier reasoning models handle planning and review.",
+      "relatedIds": [
+        "antigravity-agent-teams"
+      ],
+      "summary": "Short reaction post (\"Left speechless from this advice from Gemini 4 Neon\") paired with an image screenshot of model advice (text content lives inside the attached screenshot rather than post text).",
+      "novelty": "No",
+      "noveltyDetail": "No (Anecdotal Model Impression). This is a qualitative user reaction showcasing Gemini 4 Neon's reasoning/advisory quality rather than a new technical release or benchmark.",
+      "businessValue": "Low",
+      "businessValueDetail": "Low directly (Qualitative Signal). Primarily useful as a sentiment datapoint on how AI builders perceive frontier model judgment/coaching quality; worth clicking through the original image if you bookmarked it for the specific advice in the screenshot.",
+      "peopleBehindIt": "Vox (@Voxyz_ai / Heyvhuang), an AI builder and creator of Voxyz AI (voxyz.ai / voxyz.space) and Copybook (copybook.page), known in the AI agent community for hosted recurring-task agent workspaces and practical prompt/skill packs for coding agents.",
+      "links": [
+        {
+          "label": "Post by @Voxyz_ai",
+          "url": "https://x.com/Voxyz_ai/status/2125591320341229890",
+          "kind": "x"
+        }
+      ]
+    },
+    {
+      "id": "uber-1m-agent-skills",
+      "statusId": "2125008806249930999",
+      "date": "2026-11-29",
+      "postDate": "2026-11-23",
+      "title": "Uber Engineering — How Uber Evals 1 Million Agent Skill Invocations a Month",
+      "shortTitle": "Uber 1M Skills Eval",
+      "author": "Uber Engineering",
+      "handle": "@UberEng",
+      "layer": "L3",
+      "goal": "scale",
+      "readiness": "Adopt Now",
+      "solves": "Enterprise blueprint for scaling 5,000+ SKILL.md agent skills (1M+ monthly runs) via 3-stage progressive loading, Git review, and 3 quality tiers.",
+      "synergyNote": "Turns L2 enterprise data/search tools (Auto Ontology, Kosha) into governed, auditable skills monitored via L1 telemetry.",
+      "relatedIds": [
+        "nvidia-auto-ontology",
+        "kosha-s3-search",
+        "antigravity-agent-teams",
+        "cloudflare-analytics-engine"
+      ],
+      "summary": "Uber scaled its internal agent skills marketplace from 1 skill in Oct 2025 to 5,000+ skills and 1M+ monthly invocations across Claude Code, OpenCode, Codex, and Uber's internal agent. Key patterns: 3-stage progressive SKILL.md loading (~100-token metadata always loaded, <500-line body on invoke, scripts/references on demand), a central Git repo for review/ownership, and 3 quality tiers (Always-On, Core, Domain).",
+      "novelty": "Partially",
+      "noveltyDetail": "Partially (Enterprise Agent Operations & Eval Architecture). Builds on the open SKILL.md standard (agentskills.io), advancing it with production-proven governance, progressive context-window management, and large-scale evaluation patterns across heterogeneous coding agents.",
+      "businessValue": "Very High",
+      "businessValueDetail": "Very High (Blueprint for Scaling AI Agents Inside Companies). Shows how large engineering orgs avoid \"prompt sprawl\" and context bloat when rolling out coding agents: version-controlled skills in Git, strict token budgets via progressive loading, tiered quality gates, and continuous invocation evals directly translate into reliable org-wide developer productivity.",
+      "peopleBehindIt": "Authored by Uber's senior engineering leadership — Andrew Mager (Staff Engineer), Jason Varbedain (Sr. Staff Engineer), and Uday Kiran Medisetty (VP, Distinguished Engineer) at Uber Engineering.",
+      "links": [
+        {
+          "label": "X Article by @UberEng",
+          "url": "https://x.com/UberEng/status/2125008806249930999",
+          "kind": "x"
+        },
+        {
+          "label": "Uber Engineering Blog",
+          "url": "https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/",
+          "kind": "blog"
+        }
+      ]
+    }
+  ]
+}
